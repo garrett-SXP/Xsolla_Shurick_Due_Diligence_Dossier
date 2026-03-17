@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Due-Diligence Dossier — Aleksandr "Shurick" Agapitov / Xsolla</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy: #1B2D4F;
+  --navy-dark: #152340;
+  --navy-mid: #243D63;
+  --gold: #B8860B;
+  --gold-bright: #D4A017;
+  --rule: #D0D6E0;
+  --rule-light: #E8EBF0;
+  --text: #1A1F2E;
+  --text-mid: #374358;
+  --text-muted: #6B7A90;
+  --bg: #FFFFFF;
+  --bg-off: #F6F7FA;
+  --bg-subtle: #ECEEF3;
+  --red-bg: #FDF1F1;
+  --red-border: #E8BFBF;
+  --red-text: #7A1F1F;
+  --red-dark: #5C1515;
+  --amber-bg: #FDF8EE;
+  --amber-border: #E8D4A0;
+  --amber-text: #6B4A0A;
+  --amber-dark: #4A2E00;
+  --green-bg: #F1F7F2;
+  --green-border: #AECFB5;
+  --green-text: #1A4A28;
+  --green-dark: #123318;
+  --teal-bg: #EEF7F7;
+  --teal-border: #A8CFCF;
+  --teal-text: #0A3D3D;
+}
+
+html { font-size: 13.5px; }
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  color: var(--text);
+  background: #FFFFFF;
+  line-height: 1.6;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+@media print {
+  @page { size: letter; margin: 0; }
+  body { font-size: 11.5px; }
+  .page-break { page-break-before: always; }
+}
+
+.page { max-width: 900px; margin: 0 auto; background: #fff; }
+
+/* ── HEADER ── */
+.header { background: var(--navy); padding: 18px 32px 20px; position: relative; }
+.header-top {
+  display: flex; align-items: center; margin-bottom: 16px;
+  padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+.logo-lockup { display: flex; align-items: center; gap: 12px; }
+.logo-img { height: 32px; width: auto; opacity: 0.95; }
+.logo-divider { width: 1px; height: 28px; background: rgba(255,255,255,0.2); }
+.logo-text { font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.7); line-height: 1.3; }
+.logo-text span { display: block; font-size: 9.5px; color: rgba(255,255,255,0.45); font-weight: 400; margin-top: 1px; }
+.header-badge {
+  margin-left: auto;
+  background: rgba(184,134,11,0.18); border: 1px solid rgba(212,160,23,0.45);
+  color: #E8C84A; font-size: 7.5px; font-weight: 700; letter-spacing: 0.2em;
+  text-transform: uppercase; padding: 4px 10px; border-radius: 2px;
+}
+.header-main { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
+.doc-eyebrow { font-size: 8px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-bright); margin-bottom: 6px; }
+.doc-title { font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 300; color: #FFFFFF; line-height: 1.15; }
+.doc-title strong { font-weight: 600; display: block; }
+.doc-sub { font-size: 10.5px; color: rgba(255,255,255,0.45); margin-top: 6px; }
+.doc-sub span { margin: 0 5px; opacity: 0.4; }
+.header-context {
+  text-align: right; flex-shrink: 0; max-width: 220px;
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 3px; padding: 10px 14px;
+}
+.ctx-label { font-size: 7.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-bright); margin-bottom: 5px; }
+.ctx-item { font-size: 10px; color: rgba(255,255,255,0.65); line-height: 1.5; margin-bottom: 2px; }
+.ctx-item strong { color: rgba(255,255,255,0.9); font-weight: 600; }
+.header-rule { height: 3px; background: linear-gradient(90deg, var(--gold) 0%, var(--gold-bright) 40%, rgba(184,134,11,0.3) 100%); margin-top: 18px; }
+
+/* ── BODY ── */
+.body { padding: 26px 32px 36px; }
+
+/* ── SECTION LABELS ── */
+.section { margin-bottom: 24px; }
+.section-label {
+  font-size: 8.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--navy); padding-bottom: 7px; border-bottom: 1.5px solid var(--navy);
+  margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+}
+.slr { flex: 1; height: 1px; background: var(--rule); margin-top: 1px; }
+
+/* ── CONTEXT STRIP ── */
+.context-strip {
+  background: var(--navy); border-radius: 3px; padding: 14px 20px; margin-bottom: 24px;
+  display: flex; gap: 20px; align-items: flex-start;
+}
+.cs-accent { width: 3px; background: var(--gold-bright); border-radius: 2px; flex-shrink: 0; align-self: stretch; }
+.cs-inner {}
+.cs-label { font-size: 8px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-bright); margin-bottom: 6px; }
+.cs-text { font-size: 12px; color: rgba(255,255,255,0.8); line-height: 1.6; }
+.cs-text strong { color: #FFFFFF; font-weight: 600; }
+
+/* ── ID TABLE ── */
+.id-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+.id-table th {
+  font-size: 8.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: #FFFFFF; background: var(--navy); padding: 7px 11px; text-align: left; border: 1px solid var(--navy-mid);
+}
+.id-table td { padding: 8px 11px; border: 1px solid var(--rule); vertical-align: top; line-height: 1.5; }
+.id-table tr:nth-child(even) td { background: var(--bg-off); }
+.id-table tr:nth-child(odd) td { background: #FFFFFF; }
+.conf-high { font-size: 9px; font-weight: 700; color: var(--green-text); background: var(--green-bg); padding: 2px 7px; border-radius: 2px; border: 1px solid var(--green-border); white-space: nowrap; }
+.conf-med { font-size: 9px; font-weight: 700; color: var(--amber-text); background: var(--amber-bg); padding: 2px 7px; border-radius: 2px; border: 1px solid var(--amber-border); white-space: nowrap; }
+
+/* ── TWO-COL ── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.two-col-wide { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 18px; }
+.three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+
+/* ── TIMELINE ── */
+.timeline { list-style: none; }
+.tl-item { display: flex; gap: 14px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--rule-light); }
+.tl-item:last-child { border-bottom: none; }
+.tl-year {
+  font-size: 11px; font-weight: 700; color: #FFFFFF; background: var(--navy);
+  padding: 2px 8px; border-radius: 2px; flex-shrink: 0; margin-top: 2px; min-width: 44px; text-align: center;
+}
+.tl-text { font-size: 11.5px; color: var(--text-mid); line-height: 1.55; }
+.tl-text strong { color: var(--text); font-weight: 600; }
+
+/* ── ENTITY CARDS ── */
+.entity-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.entity-card { border: 1px solid var(--rule); border-radius: 2px; padding: 11px 13px; background: var(--bg-off); }
+.entity-name { font-size: 12px; font-weight: 600; color: var(--navy); margin-bottom: 3px; }
+.entity-type { font-size: 8.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 5px; }
+.entity-desc { font-size: 11px; color: var(--text-mid); line-height: 1.5; }
+
+/* ── PEOPLE LIST ── */
+.people-list { list-style: none; }
+.person-item { display: flex; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--rule-light); align-items: flex-start; }
+.person-item:last-child { border-bottom: none; }
+.person-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--navy); flex-shrink: 0; margin-top: 4px; }
+.person-name { font-size: 12px; font-weight: 600; color: var(--navy); }
+.person-role { font-size: 11px; color: var(--text-mid); line-height: 1.5; }
+
+/* ── WEALTH TABLE ── */
+.wealth-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+.wealth-table th {
+  font-size: 8.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  color: #FFFFFF; background: var(--navy); padding: 7px 11px; text-align: left;
+}
+.wealth-table td { padding: 8px 11px; border: 1px solid var(--rule); vertical-align: top; line-height: 1.5; }
+.wealth-table tr:nth-child(even) td { background: var(--bg-off); }
+.wealth-table tr:nth-child(odd) td { background: #FFFFFF; }
+
+/* ── RISK MATRIX ── */
+.risk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.risk-card { border: 1px solid var(--rule); border-radius: 2px; padding: 11px 13px; background: var(--bg-off); }
+.risk-name { font-size: 11.5px; font-weight: 600; color: var(--navy); margin-bottom: 7px; }
+.risk-pills { display: flex; align-items: center; gap: 5px; margin-bottom: 7px; }
+.pill { font-size: 8.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 8px; border-radius: 2px; border: 1px solid; }
+.pill-high { background: var(--red-bg); color: var(--red-text); border-color: var(--red-border); }
+.pill-med-high { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-border); }
+.pill-medium { background: var(--green-bg); color: var(--green-text); border-color: var(--green-border); }
+.pill-low-med { background: var(--teal-bg); color: var(--teal-text); border-color: var(--teal-border); }
+.pill-arrow { font-size: 9px; color: var(--text-muted); }
+.risk-note { font-size: 11px; color: var(--text-mid); line-height: 1.55; }
+
+/* ── DD CHECKLIST ── */
+.dd-list { list-style: none; }
+.dd-item { display: flex; gap: 13px; align-items: flex-start; padding: 11px 0; border-bottom: 1px solid var(--rule-light); }
+.dd-item:last-child { border-bottom: none; }
+.dd-num {
+  width: 23px; height: 23px; border-radius: 50%; background: var(--navy); color: #FFFFFF;
+  font-size: 9.5px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 1px;
+}
+.dd-title { font-size: 12px; font-weight: 600; color: var(--navy); margin-bottom: 2px; }
+.dd-desc { font-size: 11px; color: var(--text-mid); line-height: 1.55; }
+
+/* ── LITIGATION BLOCK ── */
+.lit-item {
+  border-left: 3px solid var(--navy); padding: 10px 14px;
+  background: var(--bg-off); border-radius: 0 3px 3px 0; margin-bottom: 8px;
+}
+.lit-item:last-child { margin-bottom: 0; }
+.lit-title { font-size: 12px; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+.lit-text { font-size: 11px; color: var(--text-mid); line-height: 1.55; }
+.lit-status {
+  display: inline-block; font-size: 8.5px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 2px 7px; border-radius: 2px; margin-top: 5px;
+}
+.status-dismissed { background: var(--green-bg); color: var(--green-text); border: 1px solid var(--green-border); }
+.status-settled { background: var(--amber-bg); color: var(--amber-text); border: 1px solid var(--amber-border); }
+.status-active { background: var(--red-bg); color: var(--red-text); border: 1px solid var(--red-border); }
+
+/* ── RUSSIA RISK BOX ── */
+.russia-box {
+  border: 1px solid var(--amber-border); background: var(--amber-bg);
+  border-radius: 3px; padding: 14px 16px; margin-bottom: 14px;
+}
+.russia-box .rb-label { font-size: 8.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--amber-text); margin-bottom: 7px; }
+.russia-box .rb-text { font-size: 11.5px; color: var(--amber-dark); line-height: 1.6; }
+.russia-box .rb-text strong { font-weight: 600; }
+
+/* ── SANCTIONS BOX ── */
+.sanctions-clear {
+  border: 1px solid var(--green-border); background: var(--green-bg);
+  border-radius: 3px; padding: 10px 14px; margin-bottom: 14px;
+  display: flex; gap: 10px; align-items: center;
+}
+.sc-icon { font-size: 16px; flex-shrink: 0; }
+.sc-text { font-size: 11.5px; color: var(--green-dark); line-height: 1.5; }
+.sc-text strong { font-weight: 600; }
+
+/* ── MITIGATION CARDS ── */
+.mit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.mit-card { border: 1px solid var(--rule); border-radius: 2px; padding: 11px 13px; background: var(--bg-off); }
+.mit-header { font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--navy); margin-bottom: 6px; }
+.mit-items { list-style: none; }
+.mit-item { font-size: 11px; color: var(--text-mid); line-height: 1.5; padding: 3px 0 3px 12px; position: relative; border-bottom: 1px solid var(--rule-light); }
+.mit-item:last-child { border-bottom: none; }
+.mit-item::before { content: ''; position: absolute; left: 0; top: 9px; width: 4px; height: 4px; border-radius: 50%; background: var(--gold); }
+
+/* ── STAT BAR ── */
+.stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 2px; overflow: hidden; margin-bottom: 14px; }
+.stat-cell { background: var(--bg-off); padding: 12px 14px; text-align: center; }
+.stat-num { font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 300; color: var(--navy); line-height: 1; }
+.stat-label { font-size: 8.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-top: 4px; line-height: 1.3; }
+
+/* ── SOURCES ── */
+.source-list { list-style: none; }
+.source-item { font-size: 10px; color: var(--text-muted); line-height: 1.55; padding: 5px 0 5px 13px; border-bottom: 1px solid var(--rule-light); position: relative; }
+.source-item:last-child { border-bottom: none; }
+.source-item::before { content: ''; position: absolute; left: 0; top: 10px; width: 4px; height: 4px; border-radius: 50%; background: var(--gold); }
+.source-item strong { color: var(--text); font-weight: 600; }
+
+/* ── NOTE BAR ── */
+.note-bar { font-size: 11px; color: var(--text-muted); line-height: 1.6; padding: 10px 13px; background: var(--bg-off); border-left: 2px solid var(--rule); margin-top: 10px; }
+.note-bar strong { color: var(--text); font-weight: 600; }
+
+/* ── PROSE ── */
+.prose { font-size: 11.5px; color: var(--text-mid); line-height: 1.65; }
+.prose strong { color: var(--text); font-weight: 600; }
+.mt8 { margin-top: 8px; }
+.mt12 { margin-top: 12px; }
+.mb8 { margin-bottom: 8px; }
+.mb12 { margin-bottom: 12px; }
+
+/* ── FOOTER ── */
+.footer {
+  background: var(--navy-dark); padding: 13px 32px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-top: 3px solid var(--gold);
+}
+.footer-left { font-size: 10px; font-weight: 600; color: rgba(255,255,255,0.75); }
+.footer-left span { display: block; font-size: 8.5px; font-weight: 400; color: rgba(255,255,255,0.4); margin-top: 2px; }
+.footer-right { display: flex; gap: 18px; }
+.footer-right span { font-size: 8.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.35); }
+
+/* ── PAGE BREAK ── */
+.page-break-div { height: 28px; border-bottom: 1px dashed var(--rule); margin: 24px 0; display: flex; align-items: center; justify-content: center; }
+.page-break-div span { font-size: 8.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); background: #fff; padding: 0 10px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-top">
+    <div class="logo-lockup">
+      <img class="logo-img" src="data:image/webp;base64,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H4sBAEVYSUa6AAAARXhpZgAASUkqAAgAAAAGABIBAwABAAAAAQAAABoBBQABAAAAVgAAABsBBQABAAAAXgAAACgBAwABAAAAAgAAABMCAwABAAAAAQAAAGmHBAABAAAAZgAAAAAAAAAvGQEA6AMAAC8ZAQDoAwAABgAAkAcABAAAADAyMTABkQcABAAAAAECAwAAoAcABAAAADAxMDABoAMAAQAAAP//AAACoAQAAQAAAKoFAAADoAQAAQAAAAQBAAAAAAAAWE1QIBIDAAA8P3hwYWNrZXQgYmVnaW49Iu+7vyIgaWQ9Ilc1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCI/PiA8eDp4bXBtZXRhIHhtbG5zOng9ImFkb2JlOm5zOm1ldGEvIiB4OnhtcHRrPSJBZG9iZSBYTVAgQ29yZSA1LjYtYzE0MCA3OS4xNjA0NTEsIDIwMTcvMDUvMDYtMDE6MDg6MjEgICAgICAgICI+IDxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+IDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiIHhtbG5zOnhtcD0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wLyIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bXA6Q3JlYXRvclRvb2w9IkFkb2JlIFBob3Rvc2hvcCBDQyAyMDE4IChNYWNpbnRvc2gpIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOkFENjE2NEZEQzRFQjExRTg4MTY1OTQ3Nzg2QjMzMUUzIiB4bXBNTTpEb2N1bWVudElEPSJ4bXAuZGlkOkFENjE2NEZFQzRFQjExRTg4MTY1OTQ3Nzg2QjMzMUUzIj4gPHhtcE1NOkRlcml2ZWRGcm9tIHN0UmVmOmluc3RhbmNlSUQ9InhtcC5paWQ6QUQ2MTY0RkJDNEVCMTFFODgxNjU5NDc3ODZCMzMxRTMiIHN0UmVmOmRvY3VtZW50SUQ9InhtcC5kaWQ6QUQ2MTY0RkNDNEVCMTFFODgxNjU5NDc3ODZCMzMxRTMiLz4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9InIiPz4=" alt="Kricker Innovation Hub">
+      <div class="logo-divider"></div>
+      <div class="logo-text">ShawneeXP Game Accelerator<span>Shawnee State University</span></div>
+    </div>
+    <div class="header-badge">Confidential · Presidential Review</div>
+  </div>
+  <div class="header-main">
+    <div>
+      <div class="doc-eyebrow">Due-Diligence Dossier &amp; Donation Risk Assessment</div>
+      <div class="doc-title">Aleksandr "Shurick" Agapitov<strong>Xsolla — Full Background &amp; Risk Dossier</strong></div>
+      <div class="doc-sub">Open-source information as of March 16, 2026<span>·</span>Prepared for SSU Presidential Review<span>·</span>See companion Decision Brief for recommendation</div>
+    </div>
+    <div class="header-context">
+      <div class="ctx-label">GDC 2026 Context</div>
+      <div class="ctx-item"><strong>Verbal commitment</strong> made at GDC, San Francisco</div>
+      <div class="ctx-item">Facilitated by <strong>Tom Sperry</strong></div>
+      <div class="ctx-item">JollyWare won <strong>Pocket Gamer VBIP</strong> same week</div>
+      <div class="ctx-item">ShawneeXP attended <strong>The GDP</strong></div>
+    </div>
+  </div>
+  <div class="header-rule"></div>
+</div>
+
+<!-- BODY -->
+<div class="body">
+
+  <!-- SCOPE STRIP -->
+  <div class="context-strip">
+    <div class="cs-accent"></div>
+    <div class="cs-inner">
+      <div class="cs-label">Scope &amp; Constraints</div>
+      <div class="cs-text">This dossier evaluates open-source public information about the individual commonly identified in media as the founder and CEO — and at times "chairman" — of Xsolla, to inform whether a <strong>donation routed through a nonprofit for a government project (EDA Build to Scale)</strong> should be accepted. The donation amount, nonprofit name, and final jurisdiction are not yet finalized; findings are framed as a jurisdiction-agnostic risk assessment. A companion Decision Brief contains the structured recommendation and required next steps. <strong>This document is the evidentiary foundation for that brief.</strong></div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: SUBJECT ID -->
+  <div class="section">
+    <div class="section-label">Subject Identification &amp; Corporate Affiliations <div class="slr"></div></div>
+
+    <div class="stat-row">
+      <div class="stat-cell"><div class="stat-num">2005</div><div class="stat-label">Xsolla Founded</div></div>
+      <div class="stat-cell"><div class="stat-num">100%</div><div class="stat-label">Reported Ownership</div></div>
+      <div class="stat-cell"><div class="stat-num">$200M</div><div class="stat-label">SPAC IPO (2026)</div></div>
+    </div>
+
+    <table class="id-table mb12">
+      <thead>
+        <tr><th>Field</th><th>Publicly Evidenced</th><th>Confidence</th><th>Screening Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Primary name</strong></td><td>Aleksandr (also Alexander) Agapitov</td><td><span class="conf-high">High</span></td><td>Include all spelling variants in identity screens</td></tr>
+        <tr><td><strong>Nickname</strong></td><td>"Shurick" — used in business press and on social media</td><td><span class="conf-high">High</span></td><td>Screen as "Shurick Agapitov" separately</td></tr>
+        <tr><td><strong>Xsolla ownership</strong></td><td>Described as sole owner / 100% owner</td><td><span class="conf-med">Medium–High</span></td><td>Per Bloomberg &amp; syndicated reporting; not independently audited</td></tr>
+        <tr><td><strong>SPAC chair role</strong></td><td>Chairman, Xsolla SPAC 1 (Nasdaq: XSLLU)</td><td><span class="conf-high">High</span></td><td>Confirmed via Renaissance Capital IPO coverage + SEC EDGAR</td></tr>
+        <tr><td><strong>Primary geography</strong></td><td>Los Angeles area; Sherman Oaks referenced</td><td><span class="conf-high">High</span></td><td>Relevant for property and court record searches</td></tr>
+        <tr><td><strong>Origin</strong></td><td>Perm, Russia</td><td><span class="conf-high">High</span></td><td>Relevant for Russia-related risk narratives and transliteration screening</td></tr>
+      </tbody>
+    </table>
+
+    <div class="section-label" style="margin-top:18px;">Related Entities <div class="slr"></div></div>
+    <div class="entity-grid">
+      <div class="entity-card">
+        <div class="entity-type">Primary Business</div>
+        <div class="entity-name">Xsolla (Private)</div>
+        <div class="entity-desc">Global game-commerce and payments platform. Described as sole-owned. Serves thousands of developers including Epic Games, Valve, Roblox. ~5% fee on in-game digital goods transactions.</div>
+      </div>
+      <div class="entity-card">
+        <div class="entity-type">Public-Market Entity</div>
+        <div class="entity-name">Xsolla SPAC 1 (Nasdaq: XSLLU)</div>
+        <div class="entity-desc">$200M IPO (2026). Subject identified as Chairman. SEC EDGAR filings confirm structure. Indicates active capital markets engagement and higher future public scrutiny.</div>
+      </div>
+      <div class="entity-card">
+        <div class="entity-type">Web3 / Metaverse Initiative</div>
+        <div class="entity-name">X.LA / XLA Foundation</div>
+        <div class="entity-desc">Appears in academic and PR materials describing metaverse and web3 initiatives linked to the subject. Relevant for understanding broader ecosystem footprint.</div>
+      </div>
+      <div class="entity-card">
+        <div class="entity-type">Nonprofit (Referenced in Litigation)</div>
+        <div class="entity-name">Open Longevity</div>
+        <div class="entity-desc">Longevity-focused nonprofit referenced in Bloomberg reporting as allegedly receiving funds from an Xsolla account. Company disputed the characterization. Signals charitable structures may be drawn into governance narratives.</div>
+      </div>
+      <div class="entity-card" style="border-left: 3px solid var(--amber-border); background: var(--amber-bg);">
+        <div class="entity-type" style="color: var(--amber-text);">New (March 4, 2026) — Government Partnership</div>
+        <div class="entity-name">IDDA / Azercell — Azerbaijan</div>
+        <div class="entity-desc">Multi-year collaboration announced March 4, 2026 with Azerbaijan's Innovation and Digital Development Agency and national telecom Azercell. Establishes R&D hub, talent pipeline, MVP production, and IP commercialization — structurally mirrors the ShawneeXP proposal. Azerbaijan is a post-Soviet state; this is Xsolla's first publicly documented government ecosystem partnership of this type.</div>
+      </div>
+      <div class="entity-card" style="border-left: 3px solid var(--amber-border); background: var(--amber-bg);">
+        <div class="entity-type" style="color: var(--amber-text);">New (March 4, 2026) — Acquisition</div>
+        <div class="entity-name">Wetaps Corporation — Vietnam</div>
+        <div class="entity-desc">Acquired March 4, 2026 — same day as the Azerbaijan announcement. Described as the first licensed Merchant of Record solution for Vietnam's game market. Signals active foreign market expansion. Two major international moves in a single day, one week before GDC, contextualizes the ShawneeXP verbal commitment as part of a broader global expansion pattern.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: BIOGRAPHY -->
+  <div class="section">
+    <div class="section-label">Biography, Network &amp; Public Footprint <div class="slr"></div></div>
+
+    <div class="section-label" style="font-size:8px; border-bottom: 1px solid var(--rule); margin-bottom:12px;">Career Timeline <div class="slr"></div></div>
+    <ul class="timeline mb12">
+      <li class="tl-item">
+        <span class="tl-year">2005</span>
+        <div class="tl-text">Founded Xsolla in Russia as a payment infrastructure provider for online games. Expanded globally after relocating operations to the United States.</div>
+      </li>
+      <li class="tl-item">
+        <span class="tl-year">2021</span>
+        <div class="tl-text"><strong>AI-driven layoffs controversy.</strong> Approximately 150 employees terminated; layoffs justified in a leaked internal email citing "big data" analysis of Jira, Confluence, and email activity. Handling drew strong industry backlash and public controversy over the founder's subsequent statements. A former employee in Perm, Russia filed suit seeking reinstatement.</div>
+      </li>
+      <li class="tl-item">
+        <span class="tl-year">2023</span>
+        <div class="tl-text"><strong>Russia operations dispute / Ukraine boycott call.</strong> Ukraine's Digital Transformation Minister Mykhailo Fedorov publicly urged major gaming and payment companies to cease business with Xsolla over ongoing Russian operations. Xsolla's interim CEO confirmed to Axios the company maintained an office in Russia, described its footprint as reduced, and stated it would continue facilitating transactions if clients chose to serve Russian gamers.</div>
+      </li>
+      <li class="tl-item">
+        <span class="tl-year">2024</span>
+        <div class="tl-text"><strong>Bloomberg financial-practices investigation.</strong> Bloomberg reported, based on financial documents reviewed and former-employee interviews, that $100M+ moved between Xsolla corporate and personal accounts over 2021–2023, with repayments later occurring. Multiple former executives had filed suit since 2019 (at least six). Xsolla disputed documents and denied wrongdoing. Some cases settled or dismissed.</div>
+      </li>
+      <li class="tl-item">
+        <span class="tl-year">2026</span>
+        <div class="tl-text"><strong>SPAC IPO + dual foreign market moves + GDC verbal commitment.</strong> Xsolla SPAC 1 raised $200M in a Nasdaq IPO with the subject as Chairman. On <strong>March 4 alone</strong> — twelve days before GDC — Xsolla made two significant moves: (1) announced a multi-year government collaboration with Azerbaijan's <strong>Innovation and Digital Development Agency (IDDA)</strong> and national telecom <strong>Azercell</strong>, establishing an R&D hub, talent pipeline, and IP commercialization program structurally identical to what Xsolla is proposing with ShawneeXP; and (2) acquired <strong>Wetaps Corporation</strong> in Vietnam, described as the first licensed Merchant of Record solution for that market. Xsolla then unveiled its "next era of game commerce" at GDC on March 9. The verbal investment commitment for the ShawneeXP venture fund was made during GDC week, facilitated by Tom Sperry. The Azerbaijan deal was announced by <strong>Chris Hewish</strong> as "President at Xsolla" — the same executive quoted confirming the Russia office footprint to Axios in 2023. This two-week window establishes Xsolla as a company in active global expansion — ShawneeXP fits a deliberate slot in their government and regional ecosystem playbook.</div>
+      </li>
+    </ul>
+
+    <div class="two-col">
+      <div>
+        <div class="section-label" style="font-size:8px; border-bottom: 1px solid var(--rule); margin-bottom:12px;">Education (Publicly Claimed) <div class="slr"></div></div>
+        <p class="prose">Secondary biography sources state he holds a mathematics and computer science degree from Perm State University and has completed executive education at Harvard University, the Wharton School, and UCLA. These credentials are largely self-asserted in non-primary sources. <strong>Treat as medium confidence</strong> until verified via direct institutional records or a credential verification service.</p>
+
+        <div class="section-label" style="font-size:8px; border-bottom: 1px solid var(--rule); margin-top:14px; margin-bottom:12px;">Public Profile <div class="slr"></div></div>
+        <p class="prose">Author of <em>Once Upon Tomorrow</em> (2024), a metaverse-focused book with associated speaking engagements at major industry events. Public Instagram: <strong>@shurick_xsolla</strong> — an ongoing personal public footprint that amplifies reputational volatility. LinkedIn: <strong>/in/shurick</strong> (self-reported education history).</p>
+        <p class="prose mt8">No credible specific public reporting of U.S. political donation amounts identified. Check via FEC contributor database using name variants and Sherman Oaks address.</p>
+      </div>
+      <div>
+        <div class="section-label" style="font-size:8px; border-bottom: 1px solid var(--rule); margin-bottom:12px;">Key Associates (Due Diligence Relevant) <div class="slr"></div></div>
+        <ul class="people-list">
+          <li class="person-item"><div class="person-dot"></div><div><div class="person-name">David Stelzer</div><div class="person-role">Xsolla President — quoted defending company practices in Bloomberg reporting</div></div></li>
+          <li class="person-item"><div class="person-dot"></div><div><div class="person-name">Chris Hewish</div><div class="person-role">Senior Xsolla Executive — quoted confirming Russia office footprint to Axios</div></div></li>
+          <li class="person-item"><div class="person-dot"></div><div><div class="person-name">Emil Aliyev</div><div class="person-role">Former Xsolla Finance Exec — whistleblower retaliation plaintiff; case dismissed with prejudice</div></div></li>
+          <li class="person-item"><div class="person-dot"></div><div><div class="person-name">Leon Perry</div><div class="person-role">Xsolla CFO — named in allegations as having received internal complaints</div></div></li>
+          <li class="person-item"><div class="person-dot"></div><div><div class="person-name">Joe Chang</div><div class="person-role">Former Xsolla CFO — referenced in Bloomberg reporting on financial concerns and termination</div></div></li>
+          <li class="person-item"><div class="person-dot"></div><div><div class="person-name">Dmitry Burkovskiy &amp; Rytis Joseph Jan</div><div class="person-role">SPAC CEO/CIO and SPAC CFO/SVP respectively — identified in Renaissance Capital IPO coverage</div></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE BREAK MARKER -->
+  <div class="page-break-div"><span>Continued — Financial Profile &amp; Legal Review</span></div>
+
+  <!-- SECTION 3: FINANCIAL PROFILE -->
+  <div class="section">
+    <div class="section-label">Financial Profile &amp; Sources of Wealth <div class="slr"></div></div>
+
+    <div class="two-col-wide mb12">
+      <div>
+        <div class="section-label" style="font-size:8px; border-bottom: 1px solid var(--rule); margin-bottom:12px;">Primary Source of Wealth <div class="slr"></div></div>
+        <p class="prose">Bloomberg-syndicated reporting describes Xsolla's core revenue model as approximately <strong>5% of sales on in-game digital items</strong>. A republication states he "owns 100% of the company" and that it brought in "nearly $100 million" in revenue (approximately 2021 context), with investment-bank work suggesting a valuation of approximately $3 billion in that period.</p>
+        <p class="prose mt8">There is <strong>no authoritative, audited net-worth disclosure</strong> in the sources reviewed. Bloomberg notes that promotional materials for his book describe him as a "billionaire." Given the company's private status, any net-worth figure is highly sensitive to: (a) true valuation (not independently confirmed), (b) debt and liquidity constraints, and (c) whether funds are held personally vs. within corporate entities.</p>
+
+        <div class="section-label" style="font-size:8px; border-bottom: 1px solid var(--rule); margin-top:14px; margin-bottom:12px;">Reported Large Transfers (Reputationally Salient) <div class="slr"></div></div>
+        <div class="russia-box">
+          <div class="rb-label">Bloomberg Reporting — Disputed by Xsolla</div>
+          <div class="rb-text">Bloomberg reports, based on financial documents reviewed and former-employee interviews, that <strong>over $100M moved from an Xsolla bank account to accounts controlled by the owner</strong> during 2021–2023, with repayments later occurring. Reported spending categories include high-value event branding, real estate construction, and personal lifestyle expenditures. Xsolla disputes the legitimacy and interpretation of the documents and denies wrongdoing. Some cases settled or dismissed with prejudice.</div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label" style="font-size:8px; border-bottom: 1px solid var(--rule); margin-bottom:12px;">Wealth Indicators (Open-Source) <div class="slr"></div></div>
+        <table class="wealth-table">
+          <thead><tr><th>Indicator</th><th>Reported</th><th>Reliability</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Equity value proxy</strong></td><td>Private valuation up to ~$3B; 100% ownership claimed</td><td>Not independently audited; syndicated reporting</td></tr>
+            <tr><td><strong>Cash-flow controversy</strong></td><td>Multi-year transfers between company and owner accounts; disputed</td><td>Allegations + denials; some cases resolved</td></tr>
+            <tr><td><strong>Real estate</strong></td><td>Bloomberg describes LA-area mansion and residential construction spending</td><td>Verify via LA County property records</td></tr>
+            <tr><td><strong>SPAC capital markets</strong></td><td>$200M Nasdaq IPO as Chairman</td><td>Confirmed via Renaissance Capital + SEC EDGAR</td></tr>
+          </tbody>
+        </table>
+        <div class="note-bar mt8">A <strong>$5M corporate match from Xsolla USA</strong> and a <strong>$10M venture fund commitment</strong> are financially realistic given this profile — but source-of-funds verification remains essential given the Bloomberg account-transfer reporting.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: LEGAL / COMPLIANCE -->
+  <div class="section">
+    <div class="section-label">Legal, Compliance &amp; Reputational Review <div class="slr"></div></div>
+
+    <div class="two-col mb12">
+      <div>
+        <div class="section-label" style="font-size:8px; border-bottom: 1px solid var(--rule); margin-bottom:12px;">Litigation — Finance Controls <div class="slr"></div></div>
+        <div class="lit-item">
+          <div class="lit-title">Whistleblower Retaliation — Former VP Global Accounting</div>
+          <div class="lit-text">Alleged discovery of a $40M discrepancy and transfers to a private account held by the founder. Company publicly denied. Plaintiff later moved to dismiss with prejudice — cannot be refiled. Settlement terms not publicly disclosed.</div>
+          <div><span class="lit-status status-dismissed">Dismissed with Prejudice</span></div>
+        </div>
+        <div class="lit-item">
+          <div class="lit-title">Multiple Former Executive Suits (2019–present)</div>
+          <div class="lit-text">Bloomberg reports at least six former executives have filed suit since 2019. Pattern includes allegations of misuse of corporate funds and management practices. Company disputes all documents and allegations.</div>
+          <div><span class="lit-status status-settled">Some Settled / Dismissed</span></div>
+        </div>
+        <div class="lit-item">
+          <div class="lit-title">Russian Employment Litigation (2021)</div>
+          <div class="lit-text">Former Perm-based employee filed in local Russian court following AI-driven layoffs, seeking reinstatement and damages. Merits and outcomes not fully available in English-language sources.</div>
+          <div><span class="lit-status status-settled">Outcome Unknown</span></div>
+        </div>
+        <div class="note-bar mt8">Pattern indicates non-trivial employment litigation exposure. Dismissals with prejudice do not fully resolve governance concerns — they confirm the disputes reached the point of formal legal action.</div>
+      </div>
+      <div>
+        <div class="section-label" style="font-size:8px; border-bottom: 1px solid var(--rule); margin-bottom:12px;">Russia / Sanctions Operational Risk <div class="slr"></div></div>
+        <div class="russia-box mb8">
+          <div class="rb-label">Ukraine Minister Boycott Call (Nov. 2023)</div>
+          <div class="rb-text">Ukraine's Digital Transformation Minister Mykhailo Fedorov publicly urged major gaming and payment companies to consider ceasing business with Xsolla, alleging ongoing operations in Russia supported Russian state revenues through taxes. Xsolla's interim CEO confirmed to Axios the company <strong>did maintain an office in Russia</strong>, described its footprint as reduced, and stated it would continue facilitating Russian gamer transactions if clients chose to.</div>
+        </div>
+        <div class="russia-box mb8">
+          <div class="rb-label">Bloomberg — SBP Payments (2024)</div>
+          <div class="rb-text">Bloomberg reported Xsolla's website showed acceptance of Russia's SBP faster payments system until earlier that year — removed after Bloomberg inquired. Xsolla stated compliance with U.S. and international sanctions laws.</div>
+        </div>
+        <div class="sanctions-clear mb8">
+          <div class="sc-icon">✓</div>
+          <div class="sc-text"><strong>No current OFAC sanctions listing.</strong> This report does not assert the subject is sanctioned. Formal screening (U.S., EU, UK) with a commercial provider is required before any commitment is accepted — the OFAC web tool alone is insufficient for a federal grant context.</div>
+        </div>
+        <div class="note-bar">These facts do not establish sanctions violations. They create <strong>persistent narrative risk</strong> — especially for a Department of Commerce federal program — because Russia-related sanctions compliance is politically charged and easily becomes headline-driven.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: GOVERNANCE -->
+  <div class="section">
+    <div class="section-label">Governance, Ethics &amp; Charitable History <div class="slr"></div></div>
+    <div class="two-col">
+      <div>
+        <p class="prose mb8"><strong>Governance transparency is inherently lower than for public issuers</strong> because Xsolla is privately owned. The most consequential governance signal is the sole-ownership structure combined with reporting that internal controls and separation between corporate and personal spending were disputed by former executives.</p>
+        <p class="prose mb8">Bloomberg also notes Xsolla's CFO role at one point was held by the owner's spouse per an org chart reviewed — a potential related-party governance concern. The company denied wrongdoing and emphasized third-party vetting.</p>
+        <p class="prose"><strong>Compliance posture:</strong> Xsolla publicly states SOC and PCI DSS certification; its legal terms describe sanctions-related restrictions and permitting suspension where parties are subject to sanctions. Product documentation repeatedly references KYC and AML controls (automated KYC/AML on the Money Account page; KYC requirements before withdrawals).</p>
+      </div>
+      <div>
+        <div class="section-label" style="font-size:8px; border-bottom: 1px solid var(--rule); margin-bottom:12px;">Charitable Activity <div class="slr"></div></div>
+        <div class="lit-item">
+          <div class="lit-title">$100K Red Cross Donation (March 2022)</div>
+          <div class="lit-text">Xsolla previously announced a $100,000 donation to the Red Cross for civilian relief in Ukraine. Reported during the 2023 Russia-operations controversy as context for Xsolla's stated position.</div>
+        </div>
+        <div class="lit-item">
+          <div class="lit-title">Games for Change — Revenue Share</div>
+          <div class="lit-text">Xsolla published charitable campaign materials including revenue-share initiatives benefiting Games for Change nonprofit.</div>
+        </div>
+        <div class="lit-item">
+          <div class="lit-title">Open Longevity — Disputed Flows</div>
+          <div class="lit-text">Bloomberg reporting frames a longevity nonprofit tied to the owner as receiving funds from an Xsolla account (alleged). Company disputed. For SSU, this signals charitable structures may be drawn into broader governance narratives — relevant because the proposed donation routes through a nonprofit intermediary.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE BREAK MARKER -->
+  <div class="page-break-div"><span>Continued — Risk Matrix &amp; Mitigations</span></div>
+
+  <!-- SECTION 6: RISK MATRIX -->
+  <div class="section">
+    <div class="section-label">Risk Analysis &amp; Risk Matrix <div class="slr"></div></div>
+    <p class="prose mb12">Ratings are qualitative (Low / Medium / High) and designed for decision support, not legal adjudication. <strong>Inherent risk</strong> = baseline if the donation is accepted with ordinary nonprofit grant controls. <strong>Residual risk</strong> = estimated after applying the mitigations in the companion Decision Brief.</p>
+
+    <div class="risk-grid">
+      <div class="risk-card">
+        <div class="risk-name">Conflict of Interest / Influence</div>
+        <div class="risk-pills"><span class="pill pill-high">High inherent</span><span class="pill-arrow">→</span><span class="pill pill-medium">Medium managed</span></div>
+        <div class="risk-note">Government project + high-profile donor creates perceived quid pro quo risk. Donor's business operates in a regulated payments space and publicly engages in government relations via leadership roles. Mitigated by corporate-entity structure and explicit no-benefit covenant.</div>
+      </div>
+      <div class="risk-card">
+        <div class="risk-name">Reputational / Political</div>
+        <div class="risk-pills"><span class="pill pill-high">High inherent</span><span class="pill-arrow">→</span><span class="pill pill-med-high">Medium-high managed</span></div>
+        <div class="risk-note">Three documented prior controversies (2021 layoffs, 2023 Russia dispute, 2024 Bloomberg investigation) are on the public record and will resurface. Not eliminable — requires proactive narrative management and disclosure posture from the outset.</div>
+      </div>
+      <div class="risk-card">
+        <div class="risk-name">Legal / Regulatory (Sanctions)</div>
+        <div class="risk-pills"><span class="pill pill-med-high">Med-high inherent</span><span class="pill-arrow">→</span><span class="pill pill-medium">Medium managed</span></div>
+        <div class="risk-note">No current OFAC listing. Russia-operations narrative creates political scrutiny risk in a Dept. of Commerce federal context. Managed via commercial-grade sanctions screening, source-of-funds documentation, and U.S.-entity routing.</div>
+      </div>
+      <div class="risk-card" style="border: 1px solid var(--amber-border); background: var(--amber-bg);">
+        <div class="risk-name" style="color: var(--amber-text);">Foreign Government Operations (New — March 2026)</div>
+        <div class="risk-pills"><span class="pill pill-med-high">Med-high inherent</span><span class="pill-arrow">→</span><span class="pill pill-medium">Medium managed</span></div>
+        <div class="risk-note" style="color: var(--amber-dark);">Xsolla announced a multi-year government partnership in Azerbaijan (IDDA / Azercell) on March 4, 2026 — 12 days before GDC. This establishes a public pattern of Xsolla-as-government-ecosystem-partner in post-Soviet states. For EDA reviewers, Xsolla now has active government collaborations in a geopolitically complex region. Not disqualifying, but must be disclosed and addressed proactively in the application narrative. Azerbaijan is not sanctioned; however the pattern compounds Russia-operations optics in a federal funding context.</div>
+      </div>
+      <div class="risk-card">
+        <div class="risk-name">Source of Funds Integrity</div>
+        <div class="risk-pills"><span class="pill pill-med-high">Med-high inherent</span><span class="pill-arrow">→</span><span class="pill pill-medium">Medium managed</span></div>
+        <div class="risk-note">Bloomberg reported $100M+ in transfers between corporate and personal accounts (disputed). Corporate-entity routing and a signed source-of-funds attestation are non-negotiable prerequisites before SSU accepts any signed commitment.</div>
+      </div>
+      <div class="risk-card">
+        <div class="risk-name">EDA Grant Compliance</div>
+        <div class="risk-pills"><span class="pill pill-medium">Medium inherent</span><span class="pill-arrow">→</span><span class="pill pill-low-med">Low-medium managed</span></div>
+        <div class="risk-note">EDA requires match funds to be cash, committed, non-federal, and legally documented. Grant cannot fund startup investments or VC management fees. Venture fund must be a legally separate entity; studios cannot be required to participate.</div>
+      </div>
+      <div class="risk-card">
+        <div class="risk-name">Media Escalation</div>
+        <div class="risk-pills"><span class="pill pill-med-high">Med-high inherent</span><span class="pill-arrow">→</span><span class="pill pill-medium">Medium managed</span></div>
+        <div class="risk-note">High probability of investigative press attention once disclosed — Xsolla and its chairman are established subjects of business journalism. Proactive transparency strongly preferred over reactive disclosure at the time of a story.</div>
+      </div>
+    </div>
+    <div class="note-bar mt8"><strong>Bottom-line risk call:</strong> If the government project is politically sensitive or likely to face scrutiny around procurement, foreign influence, sanctions, or anti-corruption — this profile is not low-friction. The risk is not theoretical: the subject and Xsolla have already been the focus of multi-cycle controversies with international political salience. However, these risks are manageable through structure, not avoidance.</div>
+  </div>
+
+  <!-- SECTION 7: MITIGATIONS -->
+  <div class="section">
+    <div class="section-label">Mitigation Framework <div class="slr"></div></div>
+
+    <div class="section-label" style="font-size:8px; border-bottom: 1px solid var(--rule); margin-bottom:12px;">A. Enhanced Due Diligence (Required Before Any Commitment) <div class="slr"></div></div>
+    <ul class="dd-list mb12">
+      <li class="dd-item"><div class="dd-num">1</div><div><div class="dd-title">Identity &amp; Beneficial Ownership</div><div class="dd-desc">Government-issued ID, proof of U.S. address, and beneficial ownership documentation for Xsolla USA. Screen all name variants: Aleksandr / Alexander Agapitov, "Shurick Agapitov."</div></div></li>
+      <li class="dd-item"><div class="dd-num">2</div><div><div class="dd-title">Source-of-Funds Package</div><div class="dd-desc">Bank-to-bank transfer only from a U.S. Xsolla entity. Signed attestation that funds are not restricted, encumbered, or derived from the personal-to-corporate transfers described in Bloomberg. Retain counsel to review.</div></div></li>
+      <li class="dd-item"><div class="dd-num">3</div><div><div class="dd-title">Sanctions &amp; Geo-Operations Screening</div><div class="dd-desc">Screen the individual and all donation-route entities against U.S. (OFAC), EU, and UK sanctions lists using a commercial screening provider. Document and retain all results.</div></div></li>
+      <li class="dd-item"><div class="dd-num">4</div><div><div class="dd-title">Litigation Review &amp; Reputational Brief</div><div class="dd-desc">Independent search of U.S. federal and California state courts. Focus on the pattern: six-plus executive lawsuits since 2019, whistleblower claim (dismissed with prejudice), and 2024 Bloomberg investigation. Summarize for university counsel.</div></div></li>
+      <li class="dd-item"><div class="dd-num">5</div><div><div class="dd-title">Signed Commitment Letter from Xsolla USA</div><div class="dd-desc">EDA requires a legally binding pledge — the GDC verbal commitment is not sufficient. Letter must specify amount, disbursement timeline, originating U.S. entity, no-benefit representations, and sanctions/anti-corruption covenants. Retain EDA-experienced counsel before SSU countersigns.</div></div></li>
+    </ul>
+
+    <div class="mit-grid">
+      <div class="mit-card">
+        <div class="mit-header">B. Contractual Safeguards</div>
+        <ul class="mit-items">
+          <li class="mit-item">No-consideration / no-benefit clause: donation confers no preferential access, procurement advantage, regulatory relief, or endorsement</li>
+          <li class="mit-item">Sanctions and anti-corruption representations: donor warrants funds are not from sanctioned parties or prohibited activities</li>
+          <li class="mit-item">Right to refuse, return, and clawback: ability to return funds if adverse information emerges (sanctions designation, misconduct findings, reputational crisis)</li>
+          <li class="mit-item">Transparency consent: donor consents to public disclosure of the donation and its terms</li>
+        </ul>
+      </div>
+      <div class="mit-card">
+        <div class="mit-header">C. Structural Insulation &amp; Disclosure</div>
+        <ul class="mit-items">
+          <li class="mit-item">Adopt "maximum daylight" posture: publish donor name, amount, restrictions, and governance protections proactively</li>
+          <li class="mit-item">Ensure the donor has no role in project steering, vendor selection, hiring, policymaking, or evaluation</li>
+          <li class="mit-item">Venture fund must be a legally separate entity from the accelerator (e.g., ShawneeXP Accelerator / Frontier Games Fund)</li>
+          <li class="mit-item">Frame as Xsolla corporate partnership, not personal donation from the chairman — this is both structurally correct and significantly reduces political optics risk</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note-bar mt8"><strong>D. If risk appetite is low:</strong> Prioritize diversified fundraising with multiple donors; foundation grants with transparent governance; government appropriations; or corporate philanthropy via established foundations without active sanctions or geopolitical controversy narratives.</div>
+  </div>
+
+  <!-- SECTION 8: SOURCES -->
+  <div class="section">
+    <div class="section-label">Anchor Sources for This Assessment <div class="slr"></div></div>
+    <ul class="source-list">
+      <li class="source-item"><strong>Xsolla Blog / BusinessWire via Morningstar (Mar. 4, 2026)</strong> — Xsolla announces strategic collaboration with Azerbaijan's IDDA and Azercell. xsolla.com/blog/xsolla-collaboration-advancing-game-development-Azerbaijan</li>
+      <li class="source-item"><strong>Xsolla Blog (Mar. 4, 2026)</strong> — Xsolla expands into Vietnam with acquisition of Wetaps Corporation. xsolla.com/blog/xsolla-expands-into-vietnam-wetaps</li>
+      <li class="source-item"><strong>Bloomberg Investigation (2024)</strong> — Internal financial practices, executive litigation, corporate account transfers, company denials. bloomberg.com/graphics/2024-xsolla-ceo-spending</li>
+      <li class="source-item"><strong>Axios (Nov. 2023)</strong> — Xsolla interim CEO confirms Russia office, describes reduced footprint, states continued facilitation policy. axios.com/2023/11/03/xsolla-russia-ukraine</li>
+      <li class="source-item"><strong>Game Developer (Nov. 2023)</strong> — Ukraine Digital Minister Mykhailo Fedorov boycott call. gamedeveloper.com — "Ukraine calls for boycott of game payment firm Xsolla over Russian operations"</li>
+      <li class="source-item"><strong>Renaissance Capital (2026)</strong> — Xsolla SPAC 1: $200M Nasdaq IPO, Agapitov identified as Chairman. renaissancecapital.com/IPO-Center/News/116576</li>
+      <li class="source-item"><strong>GamesBeat (2024)</strong> — Ex-Xsolla VP whistleblower lawsuit alleging $40M discrepancy. gamesbeat.com — "Ex-Xsolla exec files whistleblower lawsuit against payment firm over alleged financial crimes"</li>
+      <li class="source-item"><strong>MyNewsLA (Mar. 2024)</strong> — Plaintiff moves to dismiss whistleblower suit with prejudice. mynewsla.com/business/2024/03/03/fired-xsolla-vp-drops-whistleblower-suit</li>
+      <li class="source-item"><strong>Bloomberg Law / Financial Express (syndicated)</strong> — "$3B valuation" reference; 100% ownership; revenue estimates. news.bloomberglaw.com / financialexpress.com</li>
+      <li class="source-item"><strong>Game World Observer (Aug. 2021)</strong> — AI/big-data layoff controversy and CEO letter. gameworldobserver.com/2021/08/04/xsolla-fires-150-employees</li>
+      <li class="source-item"><strong>SEC EDGAR</strong> — Xsolla SPAC 1 filing index. sec.gov/Archives/edgar/data/2088807/000121390025097823</li>
+      <li class="source-item"><strong>OFAC Sanctions List Search</strong> — Subject not currently listed as of assessment date. sanctionssearch.ofac.treas.gov</li>
+      <li class="source-item"><strong>Xsolla.com</strong> — Published compliance, security, KYC/AML, Merchant of Record, and terms-of-use materials reviewed for governance posture assessment.</li>
+    </ul>
+    <div class="note-bar mt8">This dossier is based on open-source public information as of 2026-03-16. It does not constitute legal, financial, or compliance advice. For SSU's decision-making, refer to the companion <strong>Xsolla Partnership Decision Brief</strong> for the structured recommendation. Enhanced due diligence by qualified legal counsel and a compliance professional is required before any commitment is accepted or publicly disclosed.</div>
+  </div>
+
+</div><!-- /body -->
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-left">Shawnee State University · Kricker Innovation Hub<span>940 Second Street · Portsmouth, OH 45662</span></div>
+  <div class="footer-right">
+    <span>ShawneeXP Confidential</span>
+    <span>March 16, 2026</span>
+    <span>Presidential Review Only</span>
+  </div>
+</div>
+
+</div><!-- /page -->
+</body>
+</html>
